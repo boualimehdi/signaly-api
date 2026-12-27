@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: signaly-api
+  datasource:
+    url: jdbc:postgresql://localhost:5432/signaly
+    username: signaly
+    password: signaly_dev_password
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
