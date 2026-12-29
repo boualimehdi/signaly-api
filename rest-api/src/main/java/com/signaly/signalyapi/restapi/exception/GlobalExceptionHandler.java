@@ -1,16 +1,21 @@
 package com.signaly.signalyapi.restapi.exception;
 
 import com.signaly.signalyapi.core.exception.ResourceNotFoundException;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
+import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.context.request.WebRequest;
+import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 
 @RestControllerAdvice
-public class ApiExceptionHandler {
+public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
     @ExceptionHandler(ResourceNotFoundException.class)
     public ResponseEntity<ErrorResponse> handleResourceNotFound(ResourceNotFoundException exception) {
@@ -32,5 +37,21 @@ public class ApiExceptionHandler {
                 LocalDateTime.now(ZoneId.systemDefault())
         );
         return  ResponseEntity.status(status).body(errorResponse);
+    }
+
+    // Exceptions Spring MVC (400, 404, 405, 415...) : conserve leur statut avec notre format d'erreur
+    @Override
+    protected ResponseEntity<Object> handleExceptionInternal(
+            Exception exception, Object body, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+        ProblemDetail problem = body instanceof ProblemDetail detail ? detail
+                : exception instanceof org.springframework.web.ErrorResponse error ? error.getBody()
+                : null;
+        String message = problem != null ? problem.getDetail() : exception.getMessage();
+        ErrorResponse errorResponse = new ErrorResponse(
+                status.value(),
+                message,
+                LocalDateTime.now(ZoneId.systemDefault())
+        );
+        return super.handleExceptionInternal(exception, errorResponse, headers, status, request);
     }
 }
