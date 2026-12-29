@@ -3,12 +3,22 @@ package com.signaly.signalyapi.restapi.controller;
 import com.signaly.signalyapi.restapi.adapter.AccountAdapter;
 import com.signaly.signalyapi.restapi.dto.input.AccountInput;
 import com.signaly.signalyapi.restapi.dto.response.AccountResponse;
+import com.signaly.signalyapi.restapi.exception.ErrorResponse;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@Tag(name = "Comptes", description = "Gestion des comptes")
+@ApiResponse(responseCode = "500", description = "Erreur interne",
+        content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
 @RestController
 @RequestMapping("/api/accounts")
 @RequiredArgsConstructor
@@ -16,30 +26,46 @@ public class AccountController {
 
     private final AccountAdapter accountAdapter;
 
+    @Operation(summary = "Créer un compte")
+    @ApiResponse(responseCode = "201", description = "Compte créé")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public AccountResponse create(@RequestBody AccountInput input) {
         return accountAdapter.create(input);
     }
 
+    @Operation(summary = "Récupérer un compte par son identifiant")
+    @ApiResponse(responseCode = "200", description = "Compte trouvé")
+    @ApiResponse(responseCode = "404", description = "Compte introuvable",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
     @GetMapping("/{id}")
-    public AccountResponse findById(@PathVariable Long id) {
+    public AccountResponse findById(@Parameter(description = "Identifiant du compte") @PathVariable Long id) {
         return accountAdapter.findById(id);
     }
 
+    @Operation(summary = "Lister tous les comptes")
+    @ApiResponse(responseCode = "200", description = "Liste des comptes")
     @GetMapping
     public List<AccountResponse> findAll() {
         return accountAdapter.findAll();
     }
 
+    @Operation(summary = "Modifier un compte")
+    @ApiResponse(responseCode = "200", description = "Compte modifié")
+    @ApiResponse(responseCode = "404", description = "Compte introuvable",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
     @PutMapping("/{id}")
-    public AccountResponse update(@PathVariable Long id, @RequestBody AccountInput input) {
+    public AccountResponse update(@Parameter(description = "Identifiant du compte") @PathVariable Long id, @RequestBody AccountInput input) {
         return accountAdapter.update(id, input);
     }
 
+    @Operation(summary = "Supprimer un compte")
+    @ApiResponse(responseCode = "204", description = "Compte supprimé")
+    @ApiResponse(responseCode = "404", description = "Compte introuvable",
+            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void deleteById(@PathVariable Long id) {
+    public void deleteById(@Parameter(description = "Identifiant du compte") @PathVariable Long id) {
         accountAdapter.deleteById(id);
     }
 }

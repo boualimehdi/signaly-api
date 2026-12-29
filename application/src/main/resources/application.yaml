@@ -9,3 +9,10 @@ spring:
   jpa:
     hibernate:
       ddl-auto: create-drop
+
+# OpenAPI + Swagger
+springdoc:
+  swagger-ui:
+    path: /swagger-ui
+  api-docs:
+    path: /openapi
