@@ -11,4 +11,10 @@
     </parent>
 
     <artifactId>core</artifactId>
+    <dependencies>
+        <dependency>
+            <groupId>jakarta.inject</groupId>
+            <artifactId>jakarta.inject-api</artifactId>
+        </dependency>
+    </dependencies>
 </project>
