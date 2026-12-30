@@ -16,6 +16,10 @@ API REST en Java 25 / Spring Boot 4, architecture hexagonale, Maven multi-module
 - Activation : `SPRING_PROFILES_ACTIVE=prod`. `staging` et `prod` exigent `DB_URL`, `DB_USERNAME` et `DB_PASSWORD` : aucun secret dans leurs fichiers.
 - Configuration commune dans `application.yaml`, le reste dans `application-<profil>.yaml`.
 
+## Actuator
+
+- Seul `health` est exposé : `/actuator/health`, `/actuator/health/liveness`, `/actuator/health/readiness`. Détails visibles en `local` uniquement.
+
 ## Modules
 
 | Module | Rôle | Dépend de |

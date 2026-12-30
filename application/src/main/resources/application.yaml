@@ -11,6 +11,17 @@ logging:
   level:
     com.signaly.signalyapi: INFO
 
+# Actuator: only health is exposed over HTTP
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
 # OpenAPI + Swagger
 springdoc:
   swagger-ui:
