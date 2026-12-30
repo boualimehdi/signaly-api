@@ -6,6 +6,12 @@ spring:
     default: local
   datasource:
     driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      # The schema is managed by Liquibase, Hibernate only checks it
+      ddl-auto: validate
+  liquibase:
+    enabled: true
 
 logging:
   level:

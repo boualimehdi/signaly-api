@@ -1,0 +1,5 @@
+databaseChangeLog:
+  # Files are applied in alphabetical order
+  - includeAll:
+      path: changes/
+      relativeToChangelogFile: true

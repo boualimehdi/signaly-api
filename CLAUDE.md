@@ -6,15 +6,21 @@ API REST en Java 25 / Spring Boot 4, architecture hexagonale, Maven multi-module
 
 - Compiler et tester : `./mvnw clean package`
 - Lancer : `java -jar application/target/application-0.0.1-SNAPSHOT.jar` (PostgreSQL requis sur `localhost:5432`)
-- Attention : `ddl-auto: create-drop` supprime les tables à l'arrêt. Pour une simple vérification, ajouter `--spring.jpa.hibernate.ddl-auto=none`.
 
 ## Profils
 
-- `local` (par défaut) : PostgreSQL local, `create-drop`, logs courts et colorés, DEBUG.
-- `staging` : logs JSON (ECS), DEBUG, schéma validé.
-- `prod` : logs JSON (ECS), INFO, schéma validé, Swagger désactivé.
+- `local` (par défaut) : PostgreSQL local, `create-drop` sans Liquibase (données perdues à chaque arrêt), logs courts et colorés, DEBUG.
+- `staging` : logs JSON (ECS), DEBUG.
+- `prod` : logs JSON (ECS), INFO, Swagger désactivé.
 - Activation : `SPRING_PROFILES_ACTIVE=prod`. `staging` et `prod` exigent `DB_URL`, `DB_USERNAME` et `DB_PASSWORD` : aucun secret dans leurs fichiers.
 - Configuration commune dans `application.yaml`, le reste dans `application-<profil>.yaml`.
+
+## Base de données
+
+- En `staging` et `prod`, schéma géré par Liquibase, appliqué au démarrage. Hibernate ne fait que le vérifier (`ddl-auto: validate`).
+- En `local`, Hibernate crée le schéma depuis les entités : un changeset manquant n'y est pas détecté.
+- Toute modification d'entité s'accompagne d'un changeset dans `persistence/src/main/resources/db/changelog/changes`, nommé `NNN-description.sql` (SQL PostgreSQL, avec `--rollback`).
+- Ne jamais modifier un changeset déjà appliqué : en ajouter un nouveau.
 
 ## Actuator
 
