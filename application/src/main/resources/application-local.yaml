@@ -1,0 +1,17 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/signaly
+    username: signaly
+    password: signaly_dev_password
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+  output:
+    ansi:
+      enabled: always
+
+logging:
+  level:
+    com.signaly.signalyapi: DEBUG
+  pattern:
+    console: "%clr(%d{HH:mm:ss.SSS}){faint} %clr(%-5level) %clr([%-8.-8X{requestId}]){magenta} %clr(%-25.25logger{0}){cyan} : %msg%n%wEx"

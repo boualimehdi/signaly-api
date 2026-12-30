@@ -1,14 +1,15 @@
 spring:
   application:
     name: signaly-api
+  profiles:
+    # Used when no profile is active. Set SPRING_PROFILES_ACTIVE to staging or prod elsewhere.
+    default: local
   datasource:
-    url: jdbc:postgresql://localhost:5432/signaly
-    username: signaly
-    password: signaly_dev_password
     driver-class-name: org.postgresql.Driver
-  jpa:
-    hibernate:
-      ddl-auto: create-drop
+
+logging:
+  level:
+    com.signaly.signalyapi: INFO
 
 # OpenAPI + Swagger
 springdoc:

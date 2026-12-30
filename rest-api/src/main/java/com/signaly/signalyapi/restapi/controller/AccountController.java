@@ -11,6 +11,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -21,6 +22,7 @@ import java.util.List;
         content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
 @RestController
 @RequestMapping("/api/accounts")
+@Slf4j
 @RequiredArgsConstructor
 public class AccountController {
 
@@ -31,6 +33,7 @@ public class AccountController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public AccountResponse create(@RequestBody AccountInput input) {
+        log.info("Received request to create an account");
         return accountAdapter.create(input);
     }
 
@@ -40,6 +43,7 @@ public class AccountController {
             content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
     @GetMapping("/{id}")
     public AccountResponse findById(@Parameter(description = "Identifiant du compte") @PathVariable Long id) {
+        log.info("Received request to get account with id {}", id);
         return accountAdapter.findById(id);
     }
 
@@ -47,6 +51,7 @@ public class AccountController {
     @ApiResponse(responseCode = "200", description = "Liste des comptes")
     @GetMapping
     public List<AccountResponse> findAll() {
+        log.info("Received request to list all accounts");
         return accountAdapter.findAll();
     }
 
@@ -56,6 +61,7 @@ public class AccountController {
             content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
     @PutMapping("/{id}")
     public AccountResponse update(@Parameter(description = "Identifiant du compte") @PathVariable Long id, @RequestBody AccountInput input) {
+        log.info("Received request to update account with id {}", id);
         return accountAdapter.update(id, input);
     }
 
@@ -66,6 +72,7 @@ public class AccountController {
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteById(@Parameter(description = "Identifiant du compte") @PathVariable Long id) {
+        log.info("Received request to delete account with id {}", id);
         accountAdapter.deleteById(id);
     }
 }
