@@ -25,7 +25,7 @@ COPY --from=build /build/extracted/snapshot-dependencies/ ./
 COPY --from=build /build/extracted/application/ ./
 
 USER 10001
-# DB_URL, DB_USERNAME and DB_PASSWORD must be provided at runtime
+# DB_URL, DB_USERNAME, DB_PASSWORD and KEYCLOAK_ISSUER_URI must be provided at runtime
 ENV SPRING_PROFILES_ACTIVE=prod
 EXPOSE 8080
 ENTRYPOINT ["java", "-XX:MaxRAMPercentage=75", "-jar", "application.jar"]

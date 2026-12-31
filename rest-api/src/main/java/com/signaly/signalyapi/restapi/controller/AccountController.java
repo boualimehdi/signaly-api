@@ -13,15 +13,21 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @Tag(name = "Comptes", description = "Gestion des comptes")
+@ApiResponse(responseCode = "401", description = "Missing or invalid token",
+        content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+@ApiResponse(responseCode = "403", description = "Insufficient role",
+        content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
 @ApiResponse(responseCode = "500", description = "Erreur interne",
         content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
 @RestController
 @RequestMapping("/api/accounts")
+@PreAuthorize("hasAnyRole('SIGNALY_USER', 'SIGNALY_ADMIN')")
 @Slf4j
 @RequiredArgsConstructor
 public class AccountController {
@@ -69,6 +75,7 @@ public class AccountController {
     @ApiResponse(responseCode = "204", description = "Compte supprimé")
     @ApiResponse(responseCode = "404", description = "Compte introuvable",
             content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
+    @PreAuthorize("hasRole('SIGNALY_ADMIN')")
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteById(@Parameter(description = "Identifiant du compte") @PathVariable Long id) {

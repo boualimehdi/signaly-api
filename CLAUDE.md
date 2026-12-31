@@ -12,7 +12,7 @@ API REST en Java 25 / Spring Boot 4, architecture hexagonale, Maven multi-module
 - `local` (par défaut) : PostgreSQL local, `create-drop` sans Liquibase (données perdues à chaque arrêt), logs courts et colorés, DEBUG.
 - `staging` : logs JSON (ECS), DEBUG.
 - `prod` : logs JSON (ECS), INFO, Swagger désactivé.
-- Activation : `SPRING_PROFILES_ACTIVE=prod`. `staging` et `prod` exigent `DB_URL`, `DB_USERNAME` et `DB_PASSWORD` : aucun secret dans leurs fichiers.
+- Activation : `SPRING_PROFILES_ACTIVE=prod`. `staging` et `prod` exigent `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` et `KEYCLOAK_ISSUER_URI` : aucun secret dans leurs fichiers.
 - Configuration commune dans `application.yaml`, le reste dans `application-<profil>.yaml`.
 
 ## Base de données
@@ -70,6 +70,15 @@ API REST en Java 25 / Spring Boot 4, architecture hexagonale, Maven multi-module
 - `GlobalExceptionHandler` : INFO pour les erreurs client (4xx), ERROR avec la stack trace pour les 500.
 - Ne jamais logger de donnée personnelle (email, nom) ni un DTO, modèle ou entité entier : utiliser l'`id`.
 - `RequestIdFilter` ajoute `requestId` (MDC) à chaque ligne de log d'une requête et le renvoie dans l'en-tête `X-Request-Id`.
+
+## Sécurité
+
+- L'API est un resource server OAuth2 : elle vérifie les tokens Keycloak (realm `signaly`, audience `signaly-api`). Configuration du realm : `../signaly-keycloak/README.md`.
+- Rôles : `SIGNALY_USER` (lire, créer, modifier) et `SIGNALY_ADMIN` (tout, y compris supprimer).
+- Rôles vérifiés avec `@PreAuthorize` : une règle par défaut **obligatoire** sur chaque contrôleur, remplacée sur les méthodes plus strictes. `SecurityConfig` ne distingue que public et connecté.
+- Publics : `/actuator/health/**`, Swagger et `/openapi`.
+- Les 401 et 403 passent par `GlobalExceptionHandler`. Ne jamais logger un token.
+- `core` ne dépend pas de Spring Security : lui transmettre l'identifiant (`sub`) si besoin.
 
 ## OpenAPI
 

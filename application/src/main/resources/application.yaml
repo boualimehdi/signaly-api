@@ -12,6 +12,12 @@ spring:
       ddl-auto: validate
   liquibase:
     enabled: true
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          # Only tokens issued for this API are accepted
+          audiences: signaly-api
 
 logging:
   level:
