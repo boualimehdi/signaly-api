@@ -9,7 +9,7 @@ API REST en Java 25 / Spring Boot 4, architecture hexagonale, Maven multi-module
 
 ## Profils
 
-- `local` (par défaut) : PostgreSQL local, `create-drop` sans Liquibase (données perdues à chaque arrêt), logs courts et colorés, DEBUG.
+- `local` (par défaut) : PostgreSQL local, données conservées entre deux démarrages, logs courts et colorés, DEBUG.
 - `staging` : logs JSON (ECS), DEBUG.
 - `prod` : logs JSON (ECS), INFO, Swagger désactivé.
 - Activation : `SPRING_PROFILES_ACTIVE=prod`. `staging` et `prod` exigent `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` et `KEYCLOAK_ISSUER_URI` : aucun secret dans leurs fichiers.
@@ -17,8 +17,7 @@ API REST en Java 25 / Spring Boot 4, architecture hexagonale, Maven multi-module
 
 ## Base de données
 
-- En `staging` et `prod`, schéma géré par Liquibase, appliqué au démarrage. Hibernate ne fait que le vérifier (`ddl-auto: validate`).
-- En `local`, Hibernate crée le schéma depuis les entités : un changeset manquant n'y est pas détecté.
+- Schéma géré par Liquibase dans tous les profils, appliqué au démarrage. Hibernate ne fait que le vérifier (`ddl-auto: validate`).
 - Toute modification d'entité s'accompagne d'un changeset dans `persistence/src/main/resources/db/changelog/changes`, nommé `NNN-description.sql` (SQL PostgreSQL, avec `--rollback`).
 - Ne jamais modifier un changeset déjà appliqué : en ajouter un nouveau.
 

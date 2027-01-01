@@ -3,12 +3,6 @@ spring:
     url: jdbc:postgresql://localhost:5432/signaly
     username: signaly
     password: signaly_dev_password
-  # Local only: Hibernate recreates the schema at each start, Liquibase is not used
-  jpa:
-    hibernate:
-      ddl-auto: create-drop
-  liquibase:
-    enabled: false
   security:
     oauth2:
       resourceserver:
